@@ -59,15 +59,11 @@ function place() {
   // A pill keeps its round ends on the far side and goes square where the list joins it.
   const round = anchor.classList.contains('entry-chip') ? h / 2 : 10;
   anchor.style.borderRadius = up ? `0 0 ${round}px ${round}px` : `${round}px ${round}px 0 0`;
-  // Inside an open dialog the list must live in the dialog (the rest of the page is behind it).
-  const base = host === document.body ? { left: 0, top: 0 } : host.getBoundingClientRect();
-  const sx = host === document.body ? 0 : host.scrollLeft;
-  const sy = host === document.body ? 0 : host.scrollTop;
   let left = r.left;
   const w = menu.offsetWidth;
   if (left + w > innerWidth - 8) left = Math.max(8, innerWidth - 8 - w);
-  menu.style.left = `${left - base.left + sx}px`;
-  menu.style.top = up ? `${r.top - menu.offsetHeight - base.top + sy}px` : `${r.bottom - base.top + sy}px`;
+  menu.style.left = `${left}px`;
+  menu.style.top = up ? `${r.top - menu.offsetHeight}px` : `${r.bottom}px`;
   // Where the list is wider than its pill, that corner is rounded.
   menu.classList.toggle('wider', w > r.width + 1 || left !== r.left);
 }
@@ -88,8 +84,11 @@ function openFor(select) {
   const anchor = anchorOf(select);
   const host = select.closest('dialog[open]') || document.body;
   const menu = build(select);
-  if (host !== document.body) menu.classList.add('in-dialog');
+  // Inside an open dialog the list lives in the dialog (the rest of the page is behind it), as a popover in the
+  // top layer, so the dialog's own edges (it scrolls, so it clips) can't cut it off, e.g. New box > Which group.
+  if (host !== document.body) menu.popover = 'manual';
   host.append(menu);
+  if (menu.popover) menu.showPopover();
   anchor.classList.add('dd-open');
   open = { select, anchor, menu, host, active: null };
   place();

@@ -3061,7 +3061,7 @@ input[type="checkbox"]:focus-visible { outline: 2px solid var(--active-border); 
   font-family: var(--font); font-size: .9rem; color: var(--text);
   scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text) 25%, transparent) transparent;
 }
-.dd-menu.in-dialog { position: absolute; }
+.dd-menu[popover] { inset: auto; margin: 0; overflow-y: auto; } /* in a dialog: top layer (dropdown.js), not the browser's centred popover */
 .dd-menu.wider { border-top-right-radius: 14px; border-top: 1px solid var(--active-border); }
 .dd-menu.up { border-top: 1px solid var(--active-border); border-bottom: 0; border-radius: 14px 14px 0 0; box-shadow: 0 -14px 34px rgba(0, 0, 0, .3); }
 .dd-menu.up.wider { border-bottom: 1px solid var(--active-border); border-bottom-right-radius: 14px; }
